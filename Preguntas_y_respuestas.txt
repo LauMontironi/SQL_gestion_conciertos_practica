@@ -1,0 +1,106 @@
+5.- Otras preguntas 
+
+1. ¿Qué crees que sucedería si borrásemos una sala de conciertos? ¿Qué pasaría con 
+los datos que hacen referencia a ella? 
+
+
+Si intento borrar una sala que tiene conciertos asociados, MySQL normalmente:
+
+❌ NO me dejara borrarla y  lanza un error de foreign key constraint
+(porque hay filas en conciertos que dependen de esa sala).
+
+
+2. ¿Qué consecuencias podría haber si modifico el tamaño máximo del campo 
+“nombre” de las salas de conciertos a 20 caracteres, po ejemplo, una vez que 
+tenemos la tabla ya con datos? (prueba a hacerlo) 
+
+Si ningún nombre actual tiene más de 20 caracteres → ✅ podremos acortar el varchar sin problemas.
+
+Si alguno es más largo, puede ocurrir:
+
+En modo estricto: ❌ error (no deja cambiar porque se perdería información).
+
+En modo “tolerante”: ✅ lo permite pero trunca los datos (te corta el texto)
+
+recomendable pensar bien antes de hacer la base para que no se 'rompa' nada
+
+
+3. ¿Y si queremos modificar la estructura de la tabla “clientes” para indicar que el 
+campo “email” es único una vez que ya hay datos insertados, y en donde ya existen 
+emails repetidos? Haz la prueba 
+
+
+ALTER TABLE clientes 
+ADD CONSTRAINT email_unico UNIQUE (mail);
+
+❌ MySQL te da error: no puede crear el índice UNIQUE porque violarías la regla.
+
+entonces hay que primero encontrar los duplicados:
+
+SELECT mail, COUNT(*) 
+FROM clientes
+GROUP BY mail
+HAVING COUNT(*) > 1;
+
+
+Corregir esos datos (borrarlos o cambiarlos).
+
+Y recién entonces aplicar el UNIQUE.
+
+
+4. En el caso de que no hayas marcado que el campo “fecha” de los conciertos sea 
+obligatorio, inserta un concierto sin fecha, y posteriormente modifica la estructura de 
+la tabla para forzar que ese campo sea obligatorio. ¿Te permite realizar la 
+operación? 
+
+Si hay filas con fecha_hora = NULL → ❌ MySQL te NO deja cambiar a NOT NULL.
+Porque estarías diciendo “nunca puede ser nulo”… pero ya hay nulos dentro.
+
+daría un error tipo:
+
+“Column 'fecha_hora' cannot be NOT NULL: found NULL values”
+
+Entonces, antes :
+
+Rellenar esas fechas nulas con algo:
+
+UPDATE conciertos 
+SET fecha_hora = '2025-01-01 00:00:00'
+WHERE fecha_hora IS NULL;
+
+
+Después ya sí puedes hacerla NOT NULL.
+
+
+5. Modifica la estructura de la tabla “salas de conciertos” para añadir un campo nuevo 
+que sea la superficie de la sala, poniendo que tenga un valor por defecto de 0. ¿Qué 
+sucede con las salas que ya estaban insertadas? ¿Qué pasa si insertas una nueva 
+sala y no le das valor a ese campo de nuevo de “superficie”?
+
+ALTER TABLE salas
+ADD superficie INT NOT NULL DEFAULT 0;
+
+🔹 Con las salas que ya existían
+
+MySQL les pone automáticamente el valor por defecto:
+
+Todas las filas que ya estaban en salas recibirán superficie = 0.
+
+No rompe nada: simplemente “rellena” el campo nuevo con el default.
+
+🔹 Si insertas una sala nueva SIN poner superficie
+INSERT INTO salas (nombre_comercial, direccion, capacidad_maxima, zona_vip)
+VALUES ('Sala Nueva', 'Calle X', 1000, FALSE);
+
+
+Como no le diste valor a superficie y la columna tiene DEFAULT 0:
+
+Para esa nueva sala, MySQL pondrá superficie = 0 también.
+
+Si en cambio quieres dar un valor:
+
+INSERT INTO salas (nombre_comercial, direccion, capacidad_maxima, zona_vip, superficie)
+VALUES ('Sala Gigante', 'Calle Y', 8000, TRUE, 1500);
+
+
+Entonces se guarda 1500, no el valor por defecto.

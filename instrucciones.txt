@@ -1,0 +1,259 @@
+Ejercicio: gestión de salas de 
+conciertos 
+Definición 
+Una promotora musical te ha contratado para ordenar su desastre de papeles y Excel. 
+Necesitan una base de datos para gestionar sus eventos. Te explican cómo funciona su 
+negocio: 
+"Nosotros gestionamos varias Salas de Conciertos. De cada sala, necesitamos saber su 
+nombre comercial, la dirección donde está ubicada y la capacidad máxima de personas. 
+También es vital saber si la sala tiene zona VIP o no. 
+Por otro lado, trabajamos con muchos Artistas. De ellos guardamos su nombre artístico, el 
+género musical que tocan (Rock, Pop, Jazz, etc.) y su caché, es decir, el dinero que cobran 
+por actuación. También nos gusta guardar la fecha de su debut profesional para saber cuán 
+veteranos son. 
+Obviamente, organizamos Conciertos. Un concierto ocurre en una fecha y hora específica, 
+se celebra en una de nuestras Salas y lo protagoniza uno de nuestros Artistas. Para cada 
+concierto, definimos un precio base de la entrada. 
+Tenemos una cartera de Clientes registrados en nuestra web. De ellos guardamos su DNI, 
+su nombre completo, su correo electrónico y su fecha de nacimiento para enviarles 
+promociones de cumpleaños. 
+Finalmente, registramos las Ventas de entradas. Cada vez que se vende una entrada, 
+generamos un registro con un código de venta único, la fecha en la que se compró la 
+entrada, qué Cliente la compró y a qué Concierto corresponde." 
+Teniendo en cuenta todo esto, realiza el diseño de la base de datos y la creación de las 
+tablas en MySQL. 
+FullStack Web Development | Bootcamp 
+Pŕactica con los datos 
+Una vez que tengas creadas las tablas, realiza los siguientes ejercicios. 
+1.- Inserción de datos 
+Inserta los siguientes datos en sus tablas correspondientes. Es importante que uses estos 
+datos exactos para que las búsquedas posteriores funcionen bien. 
+● Salas: Crea una sala llamada "La Riviera", con capacidad 2500, con zona VIP, 
+dirección "Paseo Bajo". Crea otra llamada "Sala Sol", capacidad 300, sin zona VIP, 
+dirección "Calle Jardines". 
+● Artistas: Inserta a "The Rolling Stones" (Rock, caché 50000.50, debut 1962-07-12) 
+y a "Rosalía" (Pop, caché 30000.00, debut 2017-02-10). 
+● Clientes: Regístrate a ti mismo y a un compañero ficticio (ej. "Juan Pérez"). 
+● Conciertos: Crea un concierto de los Rolling Stones en La Riviera para el 
+"2025-06-01" a 80.50 euros, y uno de Rosalía en la Sala Sol para el "2025-07-15" a 
+45.00 euros. 
+● Ventas: Simula que Juan Pérez compró una entrada hoy para el concierto de 
+Rosalía. 
+Aparte, para tener más variedad de información, rellena las tablas con datos extra. 
+¡Aprovecha a la Inteligencia Artificial para ayudarte en esta tarea! 
+2.- Modificación de la estructura de la base de datos 
+Nos hemos olvidado de un dato importante. Los clientes quieren que les contactemos por 
+teléfono. Añade una nueva columna llamada telefono a la tabla Clientes. 
+3 .- Búsquedas 
+Realiza las siguientes búsquedas en tu base datos: 
+1. Busca los artistas que sean del género "Rock" O que cobren menos de 40000 euros 
+de caché. 
+2. Busca las salas que tengan capacidad para más de 1000 personas Y que además 
+tengan zona VIP. 
+3. Queremos ver a los 3 artistas más caros. Muestra el nombre y el caché de los 
+artistas ordenados de mayor a menor caché. 
+4. Busca todos los clientes cuyo correo electrónico sea de Gmail (que termine en 
+@gmail.com). 
+5. Busca todos los artistas cuyo nombre empiece por la letra "R". 
+FullStack Web Development | Bootcamp 
+6. Vamos a analizar nuestra oferta de artistas. Cuenta cuántos artistas tenemos de 
+cada genero. 
+7. ¿Cuál es el precio medio de las entradas de todos los conciertos que hemos 
+creado? 
+8. Muestra los nombres de las salas, pero muéstralos en mayúsculas. 
+9. Muestra el nombre del cliente y solamente el AÑO de su nacimiento. 
+10. Quiero ver los conciertos que se celebren en el año 2025, que tengan un precio base 
+superior a 50 euros. De esos conciertos, quiero ver el ID, la fecha y el precio. 
+Además, ordénalos por precio del más barato al más caro. 
+4.- Otras operaciones 
+1. ¡Inflación! La "Sala Sol" ha hecho reformas y ahora caben 350 personas en lugar de 
+300. Actualiza ese dato en la base de datos. 
+2. La venta que hicimos a "Juan Pérez" fue un error del sistema (o la devolvió). Borra 
+ese registro de la tabla de Ventas usando su ID. 
+5.- Otras preguntas 
+1. ¿Qué crees que sucedería si borrásemos una sala de conciertos? ¿Qué pasaría con 
+los datos que hacen referencia a ella? 
+2. ¿Qué consecuencias podría haber si modifico el tamaño máximo del campo 
+“nombre” de las salas de conciertos a 20 caracteres, po ejemplo, una vez que 
+tenemos la tabla ya con datos? (prueba a hacerlo) 
+3. ¿Y si queremos modificar la estructura de la tabla “clientes” para indicar que el 
+campo “email” es único una vez que ya hay datos insertados, y en donde ya existen 
+emails repetidos? Haz la prueba 
+4. En el caso de que no hayas marcado que el campo “fecha” de los conciertos sea 
+obligatorio, inserta un concierto sin fecha, y posteriormente modifica la estructura de 
+la tabla para forzar que ese campo sea obligatorio. ¿Te permite realizar la 
+operación? 
+5. Modifica la estructura de la tabla “salas de conciertos” para añadir un campo nuevo 
+que sea la superficie de la sala, poniendo que tenga un valor por defecto de 0. ¿Qué 
+sucede con las salas que ya estaban insertadas? ¿Qué pasa si insertas una nueva 
+sala y no le das valor a ese campo de nuevo de “superficie”?
+
+🟢 NIVEL 1 – JOIN sencillos
+1. Conciertos con su artista
+
+Muestra:
+
+id_concierto
+
+fecha_hora
+
+precio_base
+
+nombre_artistico
+
+(Usa JOIN entre conciertos y artistas.)
+
+2. Conciertos con su sala
+
+Muestra:
+
+id_concierto
+
+fecha_hora
+
+precio_base
+
+nombre_comercial (sala)
+
+zona_vip
+
+(Join entre conciertos y salas.)
+
+3. Ventas con nombre de cliente
+
+Muestra:
+
+codigo_unico (venta)
+
+fecha de la venta
+
+nombre_completo del cliente
+
+(Join entre ventas y clientes.)
+
+🟡 NIVEL 2 – JOIN de varias tablas
+4. Ventas completas: cliente + concierto + artista
+
+Muestra:
+
+nombre_completo del cliente
+
+fecha de la venta
+
+nombre_artistico
+
+fecha_hora del concierto
+
+precio_base
+
+(UNE: ventas → clientes → conciertos → artistas.)
+
+5. Ventas con sala incluida
+
+Muestra:
+
+nombre_completo del cliente
+
+nombre_artistico
+
+nombre_comercial (sala)
+
+fecha_hora del concierto
+
+precio_base
+
+(Añade salas al JOIN del ejercicio anterior.)
+
+🟠 NIVEL 3 – GROUP BY + funciones de agregación
+6. Número de conciertos por artista
+
+Muestra:
+
+nombre_artistico
+
+cantidad de conciertos que tiene en la tabla conciertos
+
+(Usa COUNT(*) y GROUP BY.)
+
+7. Recaudación total por concierto
+
+Para cada concierto, muestra:
+
+id_concierto
+
+nombre_artistico
+
+fecha_hora
+
+número de entradas vendidas (COUNT de ventas)
+
+importe total recaudado (nº de entradas × precio_base)
+
+(UNE conciertos con ventas, agrupa por id_concierto. OJO con el cálculo del total.)
+
+8. Recaudación total por artista
+
+Muestra:
+
+nombre_artistico
+
+total de entradas vendidas
+
+total de dinero recaudado (sumando todos sus conciertos)
+
+(Aquí necesitas: artistas + conciertos + ventas y un buen GROUP BY.)
+
+🔴 NIVEL 4 – HAVING + condiciones sobre agregados
+9. Artistas con al menos 2 conciertos
+
+Muestra:
+
+nombre_artistico
+
+número de conciertos
+
+Filtra solo los artistas que tienen 2 o más conciertos.
+
+(Usa HAVING COUNT(...) >= 2.)
+
+10. Artistas que han recaudado más de 100.000€
+
+Muestra:
+
+nombre_artistico
+
+total recaudado
+
+Solo aquellos cuya suma (todas sus ventas de todos sus conciertos) supere 100000.
+
+(Haz el cálculo con SUM, agrupa por artista y filtra con HAVING.)
+
+🟣 NIVEL 5 – Funciones + formato de fechas + filtros
+11. Clientes y número de conciertos a los que han asistido
+
+Muestra:
+
+nombre_completo
+
+número de conciertos distintos que ha comprado cada cliente
+
+(Pista: cuenta DISTINCT id_concierto en ventas por cliente.)
+
+12. Conciertos en 2026 con info completa
+
+Muestra, solo para conciertos cuyo YEAR(fecha_hora) = 2026:
+
+id_concierto
+
+fecha_hora
+
+nombre_artistico
+
+nombre_comercial (sala)
+
+número de entradas vendidas
+
+total recaudado
+
+(Esto junta TODO: conciertos, artistas, salas, ventas, funciones de agregación, GROUP BY y filtro con WHERE sobre el año.)
+
